@@ -31,9 +31,13 @@ def syracuse_l(n):
     Returns:
         list: la suite de Syracuse de source n
     """
-
-    # votre code ici 
-    l = [ ]
+    l = [n]
+    while n!=1:
+        if n%2==0:
+            n=n//2
+        else: 
+            n=3*n+1
+        l.append(n)
     return l
 
 def temps_de_vol(l):
@@ -45,11 +49,7 @@ def temps_de_vol(l):
     Returns:
         int: le temps de vol
     """
-    
-    # votre code ici
-
-    n = 0
-    return n
+    return len(l)-1
 
 def temps_de_vol_en_altitude(l):
     """Retourne le temps de vol en altitude d'une suite de Syracuse
@@ -61,10 +61,13 @@ def temps_de_vol_en_altitude(l):
         int: le temps de vol en altitude
     """
 
-    # votre code ici
-
-    n = 0
-    return n
+    a0 = l[0] 
+    compteur = 0
+    for x in l[1:]:
+        if x < a0:
+            break    
+        compteur += 1
+    return compteur
 
 
 def altitude_maximale(l):
@@ -74,13 +77,8 @@ def altitude_maximale(l):
         l (list): la suite de Syracuse
 
     Returns:
-        int: l'altitude maximale
-    """
-    
-    # votre code ici
-    
-    n = 0
-    return n
+        int: l'altitude maximale"""    
+    return max(l) 
 
 
 #### Fonction principale
